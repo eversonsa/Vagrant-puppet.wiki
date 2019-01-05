@@ -1,4 +1,4 @@
-Aprendemos a criar uma máquina do zero, colocar nela o Ubuntu, fazer o SSH e instala-la por meio deapt-get update, além dos pacotes de Java e Tomcat. Demos um IP para nossa máquina e acessamos o Tomcat via navegador, ele esta disponível na porta 8080, padrão do Tomcat. Conseguimos, ainda, instalar o Puppet para que, toda vez que eu o execute, ele faça o apt-get update e o install dos dois pacotes.
+> Aprendemos a criar uma máquina do zero, colocar nela o Ubuntu, fazer o SSH e instala-la por meio deapt-get update, além dos pacotes de Java e Tomcat. Demos um IP para nossa máquina e acessamos o Tomcat via navegador, ele esta disponível na porta 8080, padrão do Tomcat. Conseguimos, ainda, instalar o Puppet para que, toda vez que eu o execute, ele faça o apt-get update e o install dos dois pacotes.
 
 O próximo passo é pegar minha aplicação web e instalá-la no servidor. Em nosso máquina, as plicações são Java e possuem um arquivo formato .war, e esse arquivo será enviado para dentro do diretório webapps do meu Tomcat.
 
@@ -9,7 +9,7 @@ Agora que temos esse arquivo .war dentro do projeto, o que faremos é enviá-lo 
 Temos um serviço do Tomcat 7 chamado tomcat7 dentro do diretório, comunicaremos essa informação ao Puppet. Se tiver algum problema com o tomcat7, não adianta copiamos o arquivo .war pra dentro do diretório do Tomcat, pois não teremos execução de qualquer maneira.
 
 Nós definimos anteriormente que o pacote Tomcat 7 deve estar instalado. Agora estamos dizendo que existe um serviço chamado tomcat7, e esse serviço tem que estar rodando, caso não esteja, o Puppet não continuará a execução:
-
+> > 
 service { "tomcat7":
     ensure => running,
     enable => true,
@@ -17,6 +17,7 @@ service { "tomcat7":
     hasrestart => true, 
     require => Package["tomcat7"]
 }
+> > 
 O serviço tomcat7 deve estar ativo e sendo executado, portanto enable => true. Também podemos saber o status do service via hasstatus. E o hasrestart, disponibiliza a opção de "restart" ou "stop" para o serviço. Por padrão, os serviços que a gente tem para Linux possuem esses recursos.
 
 O Puppet verificará se o serviço está sendo executado, e caso não, irá reiniciá-lo. Para o serviço tomcat7 estar rodando, primeiro temos de requerir (require) o pacote tomcat7.
